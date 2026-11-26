@@ -1,0 +1,9 @@
+{
+ "_comment": "Numbers not tied to one piece of content.",
+ "satisfaction": {"served_best": 1.0, "served_worst": 0.5, "gave_up": 0.0, "no_shop": 0.0},
+ "giant_low_door": 1.5,
+ "level_service": 0.85,
+ "level_price": 2,
+ "failed_rent": 0.5,
+ "sales_share": 1.0
+}

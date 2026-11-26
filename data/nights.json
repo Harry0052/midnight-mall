@@ -1,0 +1,72 @@
+{
+ "_comment": "Night challenges. Customers arrive over the first 'arrive_seconds' of a 60-second rush, in a fixed order (the seed). target: the satisfaction to beat. rent: cash per open shop at the end of a night that beats the target (half if it does not). After the three challenges, every night grows by 'grow' customers of each species; 'newcomers' are species that first arrive on a later night.",
+ "rush_seconds": 60.0,
+ "arrive_seconds": 42.0,
+ "helpers": 3,
+ "helper_seconds": 8.0,
+ "helper_speed": 0.5,
+ "alert_queue": 3,
+ "warn_fraction": 0.6,
+ "closing_satisfaction": 0.3,
+ "nights": [
+  {
+   "id": "n1",
+   "name": "Opening Night",
+   "crowd": {
+    "ghost": 15,
+    "vampire": 10
+   },
+   "target": 0.65,
+   "rent": 8,
+   "seed": 11,
+   "unlocks": [
+    "pharmacy"
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "Big Appetites",
+   "crowd": {
+    "ghost": 12,
+    "vampire": 12,
+    "ogre": 10
+   },
+   "target": 0.72,
+   "rent": 10,
+   "seed": 22,
+   "unlocks": []
+  },
+  {
+   "id": "n3",
+   "name": "Full Moon Sale",
+   "crowd": {
+    "ghost": 16,
+    "vampire": 15,
+    "ogre": 14
+   },
+   "target": 0.78,
+   "rent": 12,
+   "seed": 33,
+   "unlocks": []
+  }
+ ],
+ "after": {
+  "name": "Encore Night",
+  "grow": 3,
+  "target": 0.8,
+  "rent": 12,
+  "newcomers": [
+   {
+    "night": 4,
+    "species": "werewolf",
+    "count": 6
+   },
+   {
+    "night": 5,
+    "species": "mummy",
+    "count": 6
+   }
+  ]
+ },
+ "wave_size": 5
+}

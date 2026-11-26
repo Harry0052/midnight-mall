@@ -1,0 +1,12 @@
+{
+ "_comment": "The mall: two floors of six units each, three units above the corridor and three below. Customers come in at the left end of the ground floor. The upper floor is reached only by the escalator at the right end, which has to be built. Units are bought; shops are placed on bought units.",
+ "floors": [
+  {"id": "ground", "name": "Ground Floor", "units": 6, "start_units": 4, "unit_cost": 40},
+  {"id": "upper", "name": "Upper Floor", "units": 6, "start_units": 0, "unit_cost": 60}
+ ],
+ "escalator_cost": 150,
+ "escalator_seconds": 3.0,
+ "walk_speed": 1.6,
+ "start_cash": 60,
+ "start_shops": [{"unit": 0, "type": "cafe"}, {"unit": 1, "type": "arcade"}]
+}

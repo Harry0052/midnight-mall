@@ -1,0 +1,35 @@
+Midnight Mall balance report. The reference manager (scripts/game/mall_pilot.gd) sets the mall up before each night and taps every alert during the rush. NO HELPERS never taps an alert. CARELESS never dims a light or fits a tall door.
+
+WITH HELPERS:
+  Opening Night    WON   satisfaction  93% (target 65%)  served 25, gave up 0, nowhere 0, closing 0  +138 cash (138 in all)  [dim g0, boutique at g2]
+  Big Appetites    WON   satisfaction  88% (target 72%)  served 33, gave up 1, nowhere 0, closing 0  +209 cash (227 in all)  [hire, pharmacy at g3]
+  Full Moon Sale   WON   satisfaction  91% (target 78%)  served 45, gave up 0, nowhere 0, closing 0  +284 cash (306 in all)  [hire, unit g4, boutique at g4, door g0]
+  Encore Night     WON   satisfaction  94% (target 80%)  served 60, gave up 0, nowhere 0, closing 0  +370 cash (406 in all)  [hire, unit g5, cafe at g5, door g1, door g3, door g5]
+  Encore Night     WON   satisfaction  90% (target 80%)  served 77, gave up 1, nowhere 0, closing 0  +488 cash (509 in all)  [hire, escalator, unit u0, arcade at u0]
+  Encore Night     WON   satisfaction  85% (target 80%)  served 90, gave up 3, nowhere 0, closing 0  +566 cash (590 in all)  [hire, unit u1, pharmacy at u1, hire, door u0]
+  Encore Night     lost  satisfaction  79% (target 80%)  served 97, gave up 11, nowhere 0, closing 0  +606 cash (676 in all)  [unit u2, boutique at u2, hire, unit u3, cafe at u3, door u1, door u3, upgrade g0]
+  Encore Night     lost  satisfaction  80% (target 80%)  served 98, gave up 10, nowhere 0, closing 0  +617 cash (618 in all)  [hire, unit u4, arcade at u4, hire, unit u5, door u4]
+  Encore Night     WON   satisfaction  88% (target 80%)  served 105, gave up 3, nowhere 0, closing 0  +952 cash (1020 in all)  [pharmacy at u5, door u5, upgrade g0, upgrade g1, upgrade g2, upgrade g3, upgrade g4, upgrade g5, upgrade u0, upgrade u3]
+  Encore Night     WON   satisfaction  87% (target 80%)  served 119, gave up 4, nowhere 0, closing 0  +1243 cash (1343 in all)  [upgrade g1, upgrade g2, upgrade g3, upgrade g4, upgrade g5, upgrade u0, upgrade u1, upgrade u2, upgrade u3, upgrade u4]
+SUMMARY WITH HELPERS: the three challenge nights WON after 10 nights; 12 shops, 12 staff, escalator yes; 5 of 5 species met
+
+NO HELPERS:
+  Opening Night    WON   satisfaction  92% (target 65%)  served 25, gave up 0, nowhere 0, closing 0  +145 cash (145 in all)  [dim g0, boutique at g2]
+  Big Appetites    WON   satisfaction  84% (target 72%)  served 32, gave up 2, nowhere 0, closing 0  +203 cash (228 in all)  [hire, pharmacy at g3]
+  Full Moon Sale   WON   satisfaction  90% (target 78%)  served 44, gave up 1, nowhere 0, closing 0  +288 cash (311 in all)  [hire, unit g4, boutique at g4, door g0]
+  Encore Night     WON   satisfaction  90% (target 80%)  served 60, gave up 0, nowhere 0, closing 0  +381 cash (422 in all)  [hire, unit g5, cafe at g5, door g1, door g3, door g5]
+  Encore Night     WON   satisfaction  86% (target 80%)  served 75, gave up 3, nowhere 0, closing 0  +477 cash (484 in all)  [hire, escalator, unit u0, arcade at u0, door u0]
+  Encore Night     WON   satisfaction  83% (target 80%)  served 87, gave up 6, nowhere 0, closing 0  +627 cash (711 in all)  [hire, unit u1, pharmacy at u1, door u1, upgrade g0, upgrade g1]
+  Encore Night     lost  satisfaction  79% (target 80%)  served 99, gave up 9, nowhere 0, closing 0  +670 cash (756 in all)  [hire, unit u2, boutique at u2, hire, unit u3, cafe at u3, door u3]
+  Encore Night     WON   satisfaction  81% (target 80%)  served 101, gave up 7, nowhere 0, closing 0  +764 cash (775 in all)  [hire, unit u4, arcade at u4, hire, unit u5, pharmacy at u5, door u4]
+  Encore Night     WON   satisfaction  80% (target 80%)  served 113, gave up 10, nowhere 0, closing 0  +1065 cash (1130 in all)  [door u5, upgrade g0, upgrade g1, upgrade g2, upgrade g3, upgrade g4, upgrade g5, upgrade u0, upgrade u1, upgrade u2, upgrade u3, upgrade u4]
+SUMMARY NO HELPERS: the three challenge nights WON after 9 nights; 12 shops, 12 staff, escalator yes; 5 of 5 species met
+
+CARELESS:
+  Opening Night    lost  satisfaction  59% (target 65%)  served 15, gave up 0, nowhere 10, closing 0  +77 cash (77 in all)  [boutique at g2]
+  Opening Night    lost  satisfaction  59% (target 65%)  served 15, gave up 0, nowhere 10, closing 0  +77 cash (154 in all)  []
+  Opening Night    lost  satisfaction  59% (target 65%)  served 15, gave up 0, nowhere 10, closing 0  +81 cash (125 in all)  [hire, boutique at g3]
+  Opening Night    lost  satisfaction  59% (target 65%)  served 15, gave up 0, nowhere 10, closing 0  +81 cash (91 in all)  [hire, unit g4]
+SUMMARY CARELESS: the challenge nights NOT all won after 4 nights; 4 shops, 5 staff, escalator no; 2 of 5 species met
+
+RESULT: the reference manager wins the three challenge nights, and careless planning does not

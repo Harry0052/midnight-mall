@@ -1,0 +1,77 @@
+{
+ "_comment": "Customer species. wants: the shop types they come for (one, picked when they arrive). patience: seconds they will wait at a door before giving up. Traits: phase - ghosts drift through the shop wall instead of queueing at the door (they still need room inside); no_light - vampires never go into a bright shop; giant - ogres duck under a normal door, which makes their visit half as long again (a tall door fixes it). restless - werewolves walk fast and give up soon; slow - mummies walk slowly and wait a long time.",
+ "species": [
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "wants": [
+    "arcade",
+    "cafe"
+   ],
+   "patience": 7.0,
+   "speed": 1.2,
+   "trait": "phase",
+   "entry": "Floats through walls, never through a queue. Loves the arcade.",
+   "rule": "Goes through the shop wall, so never waits at the door.",
+   "plural": "ghosts"
+  },
+  {
+   "id": "vampire",
+   "name": "Vampire",
+   "wants": [
+    "boutique",
+    "cafe",
+    "pharmacy"
+   ],
+   "patience": 6.0,
+   "speed": 1.0,
+   "trait": "no_light",
+   "entry": "Shops late, dresses sharp, never in a bright shop.",
+   "rule": "Never goes into a bright shop. Turn the lights down.",
+   "plural": "vampires"
+  },
+  {
+   "id": "ogre",
+   "name": "Ogre",
+   "wants": [
+    "cafe",
+    "arcade",
+    "pharmacy"
+   ],
+   "patience": 8.0,
+   "speed": 0.8,
+   "trait": "giant",
+   "entry": "Enormous, gentle, hungry. Has to duck under normal doors.",
+   "rule": "Ducks under a normal door: a visit takes half as long again. A tall door fixes it.",
+   "plural": "ogres"
+  },
+  {
+   "id": "werewolf",
+   "name": "Werewolf",
+   "wants": [
+    "arcade",
+    "cafe"
+   ],
+   "patience": 5.0,
+   "speed": 1.6,
+   "trait": "restless",
+   "entry": "Bounds in at a run, plays everything at once, cannot stand a queue.",
+   "rule": "Walks fastest and waits least: give it short queues.",
+   "plural": "werewolves"
+  },
+  {
+   "id": "mummy",
+   "name": "Mummy",
+   "wants": [
+    "pharmacy",
+    "boutique"
+   ],
+   "patience": 11.0,
+   "speed": 0.6,
+   "trait": "slow",
+   "entry": "Has been shopping for three thousand years. In no hurry at all.",
+   "rule": "Walks slowest and waits longest: the far shops are a long trip.",
+   "plural": "mummies"
+  }
+ ]
+}

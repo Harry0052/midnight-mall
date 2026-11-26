@@ -1,0 +1,56 @@
+{
+	"title": "Midnight Mall",
+	"sweeps": [
+		{"label": "A careful manager, tapping every HELP bubble", "file": "docs/mall_report.txt", "prefixes": ["SUMMARY WITH HELPERS"], "ok_pattern": "nights WON"},
+		{"label": "A careful manager who never sends a helper", "file": "docs/mall_report.txt", "prefixes": ["SUMMARY NO HELPERS"], "ok_pattern": "nights WON"},
+		{"label": "A careless manager (no dimmed lights, no tall doors) must not win", "file": "docs/mall_report.txt", "prefixes": ["SUMMARY CARELESS"], "ok_pattern": "NOT all won"},
+		{"label": "Balance report result", "file": "docs/mall_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "careless planning does not"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Vampires avoid lit shops per visible rule.",
+			"tests": ["test_mall.gd::test_t01_vampires_avoid_lit_shops", "test_mall.gd::test_t01_the_rule_follows_the_lights_not_the_shop"],
+			"bot": ["the sheet says vampires will not come in", "touch 2: the cafe's lights are down", "no vampire is inside a bright shop"]},
+		{"id": "T02", "text": "Inaccessible stores do not generate sales.",
+			"tests": ["test_mall.gd::test_t02_inaccessible_stores_make_no_sales", "test_mall.gd::test_t02_the_upper_floor_needs_the_escalator"],
+			"bot": ["tapping the closed upper floor offers the escalator", "too dear: refused with the price"]},
+		{"id": "T03", "text": "Queue time affects satisfaction deterministically.",
+			"tests": ["test_mall.gd::test_t03_queue_time_affects_satisfaction_deterministically", "test_mall.gd::test_t03_longer_queues_mean_lower_satisfaction", "test_mall.gd::test_alerts_warn_before_anyone_gives_up"],
+			"bot": ["a HELP bubble appears over a busy shop", "tapping HELP sends a helper"]},
+		{"id": "T04", "text": "End-of-night income only once.",
+			"tests": ["test_mall.gd::test_t04_end_of_night_income_only_once", "test_mall.gd::test_t04_a_lost_night_pays_half_and_takes_nothing", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the results show what was paid"]},
+		{"id": "T05", "text": "Pause freezes rush.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["1.5 s behind the pause menu: the rush clock has not moved", "after Resume the rush goes on", "backgrounding the app pauses the rush"]},
+		{"id": "T06", "text": "Saves survive force close.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_save_store.gd::test_write_is_atomic_and_keeps_a_backup", "test_mall.gd::test_a_damaged_save_is_repaired"],
+			"bot": ["the save holds the mall as it was when the doors opened"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "bot": ["a first visit starts in TUTORIAL state", "the tutorial is over", "tutorial completion is saved", "from PLAY to the doors opening in"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent in the middle of a rush. A real call needs a device.", "bot": ["backgrounding the app pauses the rush"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the rush", "the save holds the mall as it was when the doors opened"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A second helper to the same shop is refused; a night pays once however often closing is reached; random presses are part of the soak.", "tests": ["test_mall.gd::test_helpers", "test_mall.gd::test_t04_end_of_night_income_only_once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A shop dragged off the screen or onto no unit goes back to the tray; the soak drags touches past the edges of the screen.", "bot": ["the pharmacy opened on the third unit"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rush is stepped at a fixed 1/60 s whatever the frame rate (kit SimClock); two runs of the same night give identical results for every customer.", "tests": ["test_mall.gd::test_t03_queue_time_affects_satisfaction_deterministically", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_mall.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Finishing a rush a second time pays nothing; banking the same rush id again pays nothing.", "tests": ["test_mall.gd::test_t04_end_of_night_income_only_once", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: fourteen nights of random planning actions and random helper taps, checking every mall and rush invariant (no shop on an unowned unit, staff never over the total, capacity never exceeded, every customer accounted for).", "tests": ["test_mall.gd::test_random_play_never_breaks_the_rules", "test_mall.gd::test_refusals_change_nothing"]},
+		{"case": "Unfair species spawn (blueprint risk)", "how": "Crowds are fixed per night and shown in the briefing; the doors warn before opening if a species will find nowhere to shop; the results name the rule that kept them out.", "tests": ["test_mall.gd::test_the_nights_grow_and_bring_new_species", "test_mall.gd::test_the_reference_manager_wins_the_three_challenges"], "bot": ["all three challenge nights won"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet, and watching new players.",
+		"Frame rate with a full mall on real hardware.",
+		"Sound by ear. Levels, lengths and the loop seams were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

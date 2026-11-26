@@ -1,0 +1,93 @@
+{
+ "_comment": "Shop types. service: seconds per customer at level 1 with one member of staff; capacity: customers inside at once; price: cash per customer served. Each level makes service 15% quicker and the price 2 higher. A tall door lets giants in without ducking. Lights: bright or dim (vampires never shop in a bright one). Staff: three to start; more can be hired (each one costs more than the last); a shop takes one or two.",
+ "shops": [
+  {
+   "id": "cafe",
+   "name": "Fang Cafe",
+   "cost": 40,
+   "service": 5.0,
+   "capacity": 2,
+   "price": 4,
+   "level_costs": [
+    40,
+    80
+   ],
+   "door_cost": 30,
+   "start": true,
+   "blurb": "Ectoplasm shakes and very rare steaks."
+  },
+  {
+   "id": "arcade",
+   "name": "Haunted Arcade",
+   "cost": 50,
+   "service": 6.0,
+   "capacity": 3,
+   "price": 5,
+   "level_costs": [
+    50,
+    100
+   ],
+   "door_cost": 30,
+   "start": true,
+   "blurb": "Every machine is possessed. On purpose."
+  },
+  {
+   "id": "boutique",
+   "name": "Shroud Boutique",
+   "cost": 60,
+   "service": 7.0,
+   "capacity": 2,
+   "price": 7,
+   "level_costs": [
+    60,
+    120
+   ],
+   "door_cost": 30,
+   "start": true,
+   "blurb": "Capes, shrouds and very long gloves."
+  },
+  {
+   "id": "pharmacy",
+   "name": "Night Pharmacy",
+   "cost": 70,
+   "service": 5.5,
+   "capacity": 2,
+   "price": 6,
+   "level_costs": [
+    70,
+    140
+   ],
+   "door_cost": 30,
+   "start": false,
+   "blurb": "SPF 1000 and indigestion tablets for giants."
+  }
+ ],
+ "staff": {
+  "start": 3,
+  "speed": [
+   1.0,
+   0.7
+  ],
+  "max_per_shop": 2,
+  "hire_cost": 50,
+  "hire_step": 25,
+  "most": 14
+ },
+ "decorations": [
+  {
+   "id": "neon_bat",
+   "name": "Neon Bat",
+   "cost": 25
+  },
+  {
+   "id": "cobweb",
+   "name": "Cobweb Garland",
+   "cost": 15
+  },
+  {
+   "id": "fountain",
+   "name": "Slime Fountain",
+   "cost": 60
+  }
+ ]
+}
