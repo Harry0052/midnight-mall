@@ -372,7 +372,7 @@ func _on_rush_event(e: Dictionary) -> void:
 			if not _told_nowhere.has(sp):
 				_told_nowhere[sp] = true
 				Audio.play("nope")
-				say("A %s found nowhere to shop! %s" % [str(mall.species(sp)["name"]).to_lower(), str(e["reason"])], false)
+				say("A %s found nowhere to shop! %s" % [str(mall.species(sp)["name"]).to_lower(), str(e.get("reason", rush.why_nowhere(sp)))], false)
 		"enter":
 			if bool(e["phase"]) and not App.reduced_motion():
 				_burst.sparkle(view.window_rect(str(e["unit"])).get_center() + Vector2(view.window_rect(str(e["unit"])).size.x * 0.4, 0), Pal.GHOST, 5)

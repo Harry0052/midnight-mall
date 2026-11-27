@@ -121,6 +121,17 @@ func test_t01_vampires_avoid_lit_shops() -> void:
 			eq(str(c["outcome"]), "no_shop", "vampire %d found nowhere" % int(c["id"]))
 	eq(vamps, 10, "all ten vampires came")
 	ok(r.why_nowhere("vampire").contains("bright"), "and the reason given is the light: %s" % r.why_nowhere("vampire"))
+	# each one is reported once, with that reason (the screen tells the player)
+	var r2 := Rush.new(m, 0)
+	var reported := 0
+	while not r2.done:
+		r2.step()
+		for e in r2.events:
+			if str(e["type"]) == "no_shop":
+				reported += 1
+				ok(str(e.get("reason", "")).contains("bright"), "the no-shop event says why")
+		r2.events.clear()
+	eq(reported, 10, "one no-shop event per vampire")
 	# dim the cafe: vampires shop there, and only in dim shops
 	m.set_lights("g0", "dim")
 	r = Rush.new(m, 0)

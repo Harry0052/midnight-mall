@@ -248,7 +248,7 @@ func _arrive(species_id: String) -> void:
 	customers.append(c)
 	if unit.is_empty():
 		_finish(c, "no_shop", float(_sat_cfg["no_shop"]))
-		events.append({"type": "no_shop", "species": species_id, "reason": why_nowhere(species_id)})
+		events[events.size() - 1]["reason"] = why_nowhere(species_id)    # one event, saying why
 		return
 	c["walk_left"] = travel_seconds(unit, species_id)
 	c["trip"] = float(c["walk_left"])
